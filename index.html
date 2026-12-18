@@ -100,7 +100,6 @@
       <section class="extras-card">
         <div class="section-head"><div><div class="eyebrow" data-i18n="statsKicker">НЕБОЛЬШИЕ ШАГИ — БОЛЬШОЙ РЕЗУЛЬТАТ</div><h2 data-i18n="achievementsTitle">Твои достижения</h2></div></div>
         <div class="achievements-grid" id="achievementsGrid"></div>
-        <button class="secondary-button export-button" id="exportStatsButton" data-i18n="exportStats">Скачать статистику CSV</button>
       </section>
       </div>
       <div class="page-view" id="page-schedule">
@@ -153,8 +152,8 @@
   <div class="toast" id="toast" role="status"></div>
 
   <dialog id="goalDialog" class="modal">
-    <form method="dialog" id="goalForm">
-      <div class="modal-top"><div><div class="eyebrow" data-i18n="newHabit">НОВАЯ ПРИВЫЧКА</div><h3 data-i18n="addGoalTitle">Добавить цель</h3></div><button class="close-button" value="cancel" aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
+    <form method="dialog" id="goalForm" novalidate>
+      <div class="modal-top"><div><div class="eyebrow" data-i18n="newHabit">НОВАЯ ПРИВЫЧКА</div><h3 data-i18n="addGoalTitle">Добавить цель</h3></div><button class="close-button" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
       <label for="goalTitle" data-i18n="goalName">Название цели</label>
       <input id="goalTitle" maxlength="48" placeholder="Например, прочитать 20 страниц" data-i18n-placeholder="goalPlaceholder" required>
       <label for="goalCategory" data-i18n="category">Категория</label>
@@ -164,8 +163,8 @@
   </dialog>
 
   <dialog id="noteDialog" class="modal">
-    <form method="dialog" id="noteForm">
-      <div class="modal-top"><div><div class="eyebrow" data-i18n="quickNote">БЫСТРАЯ ЗАПИСЬ</div><h3 data-i18n="newNote">Новая заметка</h3></div><button class="close-button" value="cancel" aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
+    <form method="dialog" id="noteForm" novalidate>
+      <div class="modal-top"><div><div class="eyebrow" data-i18n="quickNote">БЫСТРАЯ ЗАПИСЬ</div><h3 data-i18n="newNote">Новая заметка</h3></div><button class="close-button" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
       <label for="noteTitle" data-i18n="notePrompt">О чём нужно помнить?</label>
       <input id="noteTitle" maxlength="80" placeholder="Напиши своё дело..." data-i18n-placeholder="notePlaceholder" required>
       <label for="noteWhen" data-i18n="remindOptional">Напомнить (необязательно)</label>
@@ -175,8 +174,8 @@
   </dialog>
 
   <dialog id="profileDialog" class="modal">
-    <form method="dialog">
-      <div class="modal-top"><div><div class="eyebrow" data-i18n="yourSpace">ТВОЁ ПРОСТРАНСТВО</div><h3 data-i18n="profile">Профиль</h3></div><button class="close-button" value="cancel" aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
+    <form method="dialog" novalidate>
+      <div class="modal-top"><div><div class="eyebrow" data-i18n="yourSpace">ТВОЁ ПРОСТРАНСТВО</div><h3 data-i18n="profile">Профиль</h3></div><button class="close-button" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
       <div class="profile-editor">
         <div class="profile-preview" id="profilePreview">U</div>
         <label class="upload-button" for="avatarUpload" data-i18n="uploadAvatar">＋ Загрузить аватарку</label>
@@ -184,14 +183,14 @@
         <div class="profile-streak">🔥 <b id="profileStreak">0</b> <span data-i18n="streak">дней подряд</span></div>
       </div>
       <p class="muted profile-info" data-i18n="profileInfo">Аватар и данные демо-версии сохраняются в памяти браузера на этом устройстве.</p>
-      <button class="secondary-button" id="resetDemoButton" value="cancel" data-i18n="resetDemo">Сбросить демо-данные</button>
+      <button class="secondary-button" type="button" id="resetDemoButton" data-i18n="resetDemo">Сбросить демо-данные</button>
     </form>
   </dialog>
 
 
   <dialog id="scheduleDialog" class="modal">
-    <form method="dialog" id="scheduleForm">
-      <div class="modal-top"><div><div class="eyebrow">НОВАЯ ЗАДАЧА</div><h3>Добавить в распорядок</h3></div><button class="close-button" value="cancel" aria-label="Закрыть">×</button></div>
+    <form method="dialog" id="scheduleForm" novalidate>
+      <div class="modal-top"><div><div class="eyebrow">НОВАЯ ЗАДАЧА</div><h3>Добавить в распорядок</h3></div><button class="close-button" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
       <label for="scheduleTitle">Что нужно сделать?</label>
       <input id="scheduleTitle" maxlength="100" placeholder="Например, позаниматься математикой" required>
       <label for="scheduleTime">Время</label>
@@ -203,6 +202,14 @@
       <label for="scheduleLead">Напомнить заранее</label>
       <select id="scheduleLead"><option value="0">Ровно в это время</option><option value="5">За 5 минут</option><option value="10">За 10 минут</option><option value="15">За 15 минут</option><option value="30">За 30 минут</option><option value="60">За 1 час</option></select>
       <button class="primary-button" type="submit">Сохранить задачу</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="modal confirm-modal">
+    <form method="dialog" novalidate>
+      <div class="modal-top"><div><div class="eyebrow" data-i18n="confirmAction">ПОДТВЕРЖДЕНИЕ</div><h3 id="confirmTitle" data-i18n="areYouSure">Вы уверены?</h3></div><button class="close-button" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
+      <p id="confirmMessage" class="muted confirm-message"></p>
+      <div class="confirm-actions"><button class="secondary-button" type="button" id="confirmCancel" data-i18n="cancel">Отмена</button><button class="primary-button" type="button" id="confirmAccept" data-i18n="confirm">Подтвердить</button></div>
     </form>
   </dialog>
 
