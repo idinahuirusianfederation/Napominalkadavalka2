@@ -104,6 +104,46 @@
   document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.page-view').forEach(page=>page.classList.toggle('active',page.id===`page-${btn.dataset.page}`));window.scrollTo({top:0,behavior:'smooth'});}));
   document.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.addEventListener('click',()=>{state.theme=btn.dataset.themeChoice;save();applyPreferences();toast(tr('toastTheme'));}));
   document.querySelectorAll('[data-language]').forEach(btn=>btn.addEventListener('click',()=>{state.language=btn.dataset.language;save();applyPreferences();toast(tr('toastLanguage'));}));
+  let scheduleItems = [];
+  const weekdayNames = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  async function scheduleRequest(url, options={}){
+    const initData = tg?.initData || '';
+    const response = await fetch(url, {...options, headers:{'Content-Type':'application/json','X-Telegram-Init-Data':initData,...(options.headers||{})}});
+    const payload = await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(payload.detail || 'Не удалось выполнить запрос');
+    return payload;
+  }
+  function renderSchedule(){
+    const root=$('scheduleList'); if(!root)return; root.innerHTML='';
+    if(!scheduleItems.length){root.innerHTML='<div class="empty-state">Пока нет задач. Нажми «Добавить» и создай свой первый пункт распорядка.</div>';return;}
+    scheduleItems.forEach(task=>{
+      const item=document.createElement('article');item.className='schedule-item';
+      const days=(task.days||[]).map(i=>weekdayNames[i]).join(' · ');
+      item.innerHTML='<div class="schedule-time"></div><div class="schedule-info"><strong></strong><small></small></div><button class="schedule-delete" aria-label="Удалить задачу">×</button>';
+      item.querySelector('.schedule-time').textContent=task.task_time;
+      item.querySelector('.schedule-info strong').textContent=task.title;
+      item.querySelector('.schedule-info small').textContent=days+(task.lead_minutes?` · за ${task.lead_minutes} мин`: ' · без предварительного напоминания');
+      item.querySelector('.schedule-delete').addEventListener('click',async()=>{try{await scheduleRequest(`/api/schedule/${task.id}`,{method:'DELETE'});scheduleItems=scheduleItems.filter(x=>x.id!==task.id);renderSchedule();toast('Задача удалена');}catch(e){toast(e.message);}});
+      root.appendChild(item);
+    });
+  }
+  async function loadSchedule(){
+    const status=$('scheduleStatus');
+    if(!tg?.initData){if(status)status.textContent='Открой Mini App через Telegram, чтобы задачи сохранялись и бот мог отправлять тебе сообщения.';if($('scheduleList'))$('scheduleList').innerHTML='<div class="empty-state">Распорядок доступен после открытия приложения через Telegram.</div>';return;}
+    try{scheduleItems=await scheduleRequest('/api/schedule');renderSchedule();if(status)status.textContent='Часовой пояс определяется автоматически. Уведомления приходят в чат с ботом.';}
+    catch(e){if(status)status.textContent=e.message;if($('scheduleList'))$('scheduleList').innerHTML='<div class="empty-state">Не удалось загрузить распорядок. Проверь, что бот настроен и ты открыл приложение из Telegram.</div>';}
+  }
+  $('addScheduleButton')?.addEventListener('click',()=>openDialog('scheduleDialog'));
+  $('scheduleForm')?.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const title=$('scheduleTitle').value.trim();
+    const days=[...document.querySelectorAll('.weekday-picker input:checked')].map(x=>Number(x.value));
+    if(!days.length){toast('Выбери хотя бы один день недели');return;}
+    try{
+      await scheduleRequest('/api/schedule',{method:'POST',body:JSON.stringify({title,task_time:$('scheduleTime').value,days,lead_minutes:Number($('scheduleLead').value),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})});
+      $('scheduleDialog').close();$('scheduleTitle').value='';await loadSchedule();toast('Задача добавлена в распорядок');
+    }catch(err){toast(err.message);}
+  });
   function initTelegram(){if(!tg)return;tg.ready();tg.expand();try{tg.setHeaderColor('#101019');tg.setBackgroundColor('#101019');}catch(e){}const user=tg.initDataUnsafe?.user;if(user?.first_name)$('userName').textContent=user.first_name;const theme=tg.themeParams||{};if(theme.bg_color)document.documentElement.style.setProperty('--bg',theme.bg_color);}
-  const now=new Date();$('dateLabel').textContent=new Intl.DateTimeFormat(state.language==='en'?'en-GB':'ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(now);initTelegram();updateBest();save();applyPreferences();
+  const now=new Date();$('dateLabel').textContent=new Intl.DateTimeFormat(state.language==='en'?'en-GB':'ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(now);initTelegram();updateBest();save();applyPreferences();loadSchedule();
 })();

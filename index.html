@@ -90,6 +90,15 @@
       </section>
 
       </div>
+      <div class="page-view" id="page-schedule">
+        <section class="section-head page-title">
+          <div><div class="eyebrow">ПЛАНИРУЙ СВОЙ ДЕНЬ</div><h2>Распорядок</h2></div>
+          <button class="text-button" id="addScheduleButton">＋ Добавить</button>
+        </section>
+        <div class="schedule-intro"><span>◷</span><div><strong>Твой день по времени</strong><small>Создавай задачи и получай напоминания прямо в Telegram.</small></div></div>
+        <section class="schedule-list" id="scheduleList"><div class="empty-state">Загружаем распорядок…</div></section>
+        <p class="schedule-footnote" id="scheduleStatus">Чтобы получать сообщения, сначала открой чат с ботом и нажми «Запустить».</p>
+      </div>
       <div class="page-view" id="page-notes">
       <section class="section-head notes-heading">
         <div><div class="eyebrow" data-i18n="remember">ЧТОБЫ НИЧЕГО НЕ ЗАБЫТЬ</div><h2 data-i18n="notesTitle">Заметки и планы</h2></div>
@@ -119,6 +128,7 @@
       <button class="nav-item active" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><small>Главная</small></button>
       <button class="nav-item" data-page="goals"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M9 11 12 14 21 5"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/></svg></span><small>Цели</small></button>
       <button class="nav-item" data-page="stats"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="M8 16v-4m5 4V7m5 9v-7"/></svg></span><small>Статистика</small></button>
+      <button class="nav-item" data-page="schedule"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Распорядок</small></button>
       <button class="nav-item" data-page="notes"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span><small>Заметки</small></button>
       <button class="nav-item" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg></span><small>Настройки</small></button>
     </nav>
@@ -159,6 +169,24 @@
       </div>
       <p class="muted profile-info" data-i18n="profileInfo">Аватар и данные демо-версии сохраняются в памяти браузера на этом устройстве.</p>
       <button class="secondary-button" id="resetDemoButton" value="cancel" data-i18n="resetDemo">Сбросить демо-данные</button>
+    </form>
+  </dialog>
+
+
+  <dialog id="scheduleDialog" class="modal">
+    <form method="dialog" id="scheduleForm">
+      <div class="modal-top"><div><div class="eyebrow">НОВАЯ ЗАДАЧА</div><h3>Добавить в распорядок</h3></div><button class="close-button" value="cancel" aria-label="Закрыть">×</button></div>
+      <label for="scheduleTitle">Что нужно сделать?</label>
+      <input id="scheduleTitle" maxlength="100" placeholder="Например, позаниматься математикой" required>
+      <label for="scheduleTime">Время</label>
+      <input id="scheduleTime" type="time" required value="17:00">
+      <label>Повторять в дни</label>
+      <div class="weekday-picker">
+        <label><input type="checkbox" value="0" checked> Пн</label><label><input type="checkbox" value="1" checked> Вт</label><label><input type="checkbox" value="2" checked> Ср</label><label><input type="checkbox" value="3" checked> Чт</label><label><input type="checkbox" value="4" checked> Пт</label><label><input type="checkbox" value="5"> Сб</label><label><input type="checkbox" value="6"> Вс</label>
+      </div>
+      <label for="scheduleLead">Напомнить заранее</label>
+      <select id="scheduleLead"><option value="0">Ровно в это время</option><option value="5">За 5 минут</option><option value="10">За 10 минут</option><option value="15">За 15 минут</option><option value="30">За 30 минут</option><option value="60">За 1 час</option></select>
+      <button class="primary-button" type="submit">Сохранить задачу</button>
     </form>
   </dialog>
 
