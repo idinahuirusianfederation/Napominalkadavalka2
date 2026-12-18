@@ -166,22 +166,14 @@ app = FastAPI(title="Ежедневник Mini App", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 async def index():
     return FileResponse(ROOT / "index.html")
 
 
 @app.get("/health")
 async def health():
-    # Диагностика без раскрытия самого токена.
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    telegram_env_keys = sorted(key for key in os.environ if "TELEGRAM" in key.upper())
-    return {
-        "status": "ok",
-        "telegram_configured": bool(token),
-        "telegram_token_length": len(token),
-        "telegram_env_keys": telegram_env_keys,
-    }
+    return {"status": "ok", "telegram_configured": bool(BOT_TOKEN)}
 
 
 @app.get("/api/schedule")
