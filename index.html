@@ -93,7 +93,15 @@
         <div class="chart" id="weekChart" aria-label="График выполнения целей за неделю" data-i18n-aria="chartLabel"></div>
         <div class="chart-legend"><span><i></i> <span data-i18n="completedGoals">Выполненные цели</span></span><span id="weekRange"></span></div>
       </section>
-
+      <section class="extras-card">
+        <div class="section-head"><div><div class="eyebrow" data-i18n="rhythm">ТВОЙ РИТМ</div><h2 data-i18n="calendarTitle">Календарь активности</h2><p class="muted" data-i18n="calendarHint">Дни, когда ты отмечал выполнение целей</p></div></div>
+        <div class="activity-calendar" id="activityCalendar"></div>
+      </section>
+      <section class="extras-card">
+        <div class="section-head"><div><div class="eyebrow" data-i18n="statsKicker">НЕБОЛЬШИЕ ШАГИ — БОЛЬШОЙ РЕЗУЛЬТАТ</div><h2 data-i18n="achievementsTitle">Твои достижения</h2></div></div>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+        <button class="secondary-button export-button" id="exportStatsButton" data-i18n="exportStats">Скачать статистику CSV</button>
+      </section>
       </div>
       <div class="page-view" id="page-schedule">
         <section class="section-head page-title">
