@@ -183,9 +183,9 @@ body{background:radial-gradient(ellipse at 80% 0%,var(--ambient),transparent 38%
 
 
 /* Soft, consistent motion and predictable dismissal for every dialog */
-.modal[open]{animation:modal-enter .24s cubic-bezier(.2,.8,.2,1) both;}
+.modal[open]{display:block;animation:modal-enter .32s cubic-bezier(.2,.8,.2,1) both;will-change:opacity,transform,filter;}
 .modal[open]::backdrop{animation:backdrop-enter .22s ease-out both;}
-.modal.closing{animation:modal-exit .18s ease-in both;}
+.modal.closing{animation:modal-exit .22s ease-in both;pointer-events:none;}
 .modal.closing::backdrop{animation:backdrop-exit .18s ease-in both;}
 .modal{transform-origin:50% 58%;}
 .close-button{display:grid;place-items:center;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease;}

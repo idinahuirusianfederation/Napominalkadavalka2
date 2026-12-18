@@ -48,7 +48,9 @@
   const completed = () => state.goals.filter(g=>checkedToday(g.id)).length;
   const pluralGoal = n => state.language==='en' ? (n===1?tr('goalWord1'):tr('goalWord2')) : (n%10===1&&n%100!==11?tr('goalWord1'):n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?tr('goalWord2'):tr('goalWord5'));
   const toast = message => { const el=$('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),2300); };
-  const getStreak = () => { let count=0,d=dateObj(today()); while(true){const key=d.toLocaleDateString('sv-SE');const done=state.checks[key]||[];if(!state.goals.length||state.goals.some(g=>!done.includes(g.id)))break;count++;d.setDate(d.getDate()-1);}return count; };
+  // Серия считается по сохранённой истории отметок, а не по текущему списку целей.
+  // Поэтому удаление цели не стирает уже заработанный прогресс за прошлые дни.
+  const getStreak = () => { let count=0,d=dateObj(today()); const daysWithProgress=new Set(Object.entries(state.checks||{}).filter(([,ids])=>Array.isArray(ids)&&ids.length>0).map(([day])=>day)); while(daysWithProgress.has(d.toLocaleDateString('sv-SE'))){count++;d.setDate(d.getDate()-1);} return count; };
   const updateBest = () => { state.bestStreak=Math.max(state.bestStreak||0,getStreak()); };
   function applyPreferences(){
     document.documentElement.dataset.theme=state.theme; document.documentElement.lang=state.language;
@@ -102,19 +104,19 @@
     const streak=getStreak();$('streakCount').textContent=streak;$('bestStreak').textContent=state.bestStreak||0;$('avatarStreak').textContent=streak;$('profileStreak').textContent=streak;
     renderAvatar();renderGoals();renderNotes();renderStats();$('homeRemaining').textContent=Math.max(0,total-done);$('homeNotes').textContent=state.notes.length;
   }
-  const openDialog=id=>$(id).showModal();
+  const openDialog=id=>{const dialog=$(id);if(!dialog||dialog.open)return;dialog.classList.remove('closing');dialog.showModal();};
   let confirmAction=null;
   function showConfirm(message,onAccept){$('confirmMessage').textContent=message;confirmAction=onAccept;openDialog('confirmDialog');}
   $('confirmAccept').addEventListener('click',()=>{const action=confirmAction;confirmAction=null;$('confirmDialog').close();if(action)action();});
   $('confirmCancel').addEventListener('click',()=>{confirmAction=null;$('confirmDialog').close();});
   document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>{const dialog=button.closest('dialog');if(dialog=== $('confirmDialog'))confirmAction=null;closeDialogSoft(dialog);}));
   document.querySelectorAll('dialog.modal').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){if(dialog===$('confirmDialog'))confirmAction=null;closeDialogSoft(dialog);}}));
-  function closeDialogSoft(dialog){if(!dialog?.open)return;dialog.classList.add('closing');const finish=()=>{dialog.classList.remove('closing');if(dialog.open)dialog.close();};dialog.addEventListener('animationend',finish,{once:true});setTimeout(finish,220);}
+  function closeDialogSoft(dialog){if(!dialog?.open)return;dialog.classList.remove('closing');void dialog.offsetWidth;dialog.classList.add('closing');let finished=false;const finish=()=>{if(finished)return;finished=true;dialog.classList.remove('closing');if(dialog.open)dialog.close();};dialog.addEventListener('animationend',event=>{if(event.target===dialog)finish();},{once:true});setTimeout(finish,240);}
 
   $('addGoalButton').addEventListener('click',()=>openDialog('goalDialog'));
-  $('goalForm').addEventListener('submit',e=>{e.preventDefault();const title=$('goalTitle').value.trim();if(!title)return;state.goals.push({id:Date.now(),title,category:$('goalCategory').value});save();render();checkAchievements();$('goalDialog').close();$('goalTitle').value='';toast(tr('toastGoalAdded'));});
+  $('goalForm').addEventListener('submit',e=>{e.preventDefault();const title=$('goalTitle').value.trim();if(!title)return;state.goals.push({id:Date.now(),title,category:$('goalCategory').value});save();render();checkAchievements();closeDialogSoft($('goalDialog'));$('goalTitle').value='';toast(tr('toastGoalAdded'));});
   $('addNoteButton').addEventListener('click',()=>openDialog('noteDialog'));
-  $('noteForm').addEventListener('submit',e=>{e.preventDefault();const title=$('noteTitle').value.trim();if(!title)return;const when=$('noteWhen').value;state.notes.push({id:Date.now(),title,when:when?new Date(when).toISOString():null,createdAt:new Date().toISOString()});save();renderNotes();$('noteDialog').close();$('noteTitle').value='';$('noteWhen').value='';toast(when?tr('toastNoteReminder'):tr('toastNoteSaved'));});
+  $('noteForm').addEventListener('submit',e=>{e.preventDefault();const title=$('noteTitle').value.trim();if(!title)return;const when=$('noteWhen').value;state.notes.push({id:Date.now(),title,when:when?new Date(when).toISOString():null,createdAt:new Date().toISOString()});save();renderNotes();closeDialogSoft($('noteDialog'));$('noteTitle').value='';$('noteWhen').value='';toast(when?tr('toastNoteReminder'):tr('toastNoteSaved'));});
   $('newQuoteButton').addEventListener('click',()=>{quoteIndex=(quoteIndex+1)%quotes.ru.length;$('motivationText').textContent=quotes[state.language][quoteIndex];});
   $('profileButton').addEventListener('click',()=>openDialog('profileDialog'));
   $('avatarUpload').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast(tr('toastChooseImage'));return;}if(file.size>3*1024*1024){toast(tr('toastImageSize'));return;}const reader=new FileReader();reader.onload=()=>{state.profileAvatar=reader.result;save();renderAvatar();toast(tr('toastAvatar'));};reader.readAsDataURL(file);});
@@ -160,7 +162,7 @@
     if(!days.length){toast('Выбери хотя бы один день недели');return;}
     try{
       await scheduleRequest('/api/schedule',{method:'POST',body:JSON.stringify({title,task_time:$('scheduleTime').value,days,lead_minutes:Number($('scheduleLead').value),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})});
-      $('scheduleDialog').close();$('scheduleTitle').value='';await loadSchedule();toast('Задача добавлена в распорядок');
+      closeDialogSoft($('scheduleDialog'));$('scheduleTitle').value='';await loadSchedule();toast('Задача добавлена в распорядок');
     }catch(err){toast(err.message);}
   });
   function initTelegram(){if(!tg)return;tg.ready();tg.expand();try{tg.setHeaderColor('#101019');tg.setBackgroundColor('#101019');}catch(e){}const user=tg.initDataUnsafe?.user;if(user?.first_name)$('userName').textContent=user.first_name;const theme=tg.themeParams||{};if(theme.bg_color)document.documentElement.style.setProperty('--bg',theme.bg_color);}
