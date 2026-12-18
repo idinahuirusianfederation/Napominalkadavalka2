@@ -5,23 +5,23 @@
   const dateObj = (s) => new Date(`${s}T12:00:00`);
   const translations = {
     ru: {
-      appTitle:'Ежедневник — твой день под контролем',brandMark:'Знак Ежедневника',chartLabel:'График выполнения целей за неделю',hello:'Привет',languageRu:'Русский',languageEn:'Английский',brandCaption:'твой день под контролем',home:'Главная',goalsNav:'Цели',statsNav:'Статистика',notesNav:'Заметки',settingsNav:'Настройки',
-      personalize:'ПОД СЕБЯ',settings:'Настройки',appearance:'Внешний вид',appearanceHint:'Выбери настроение приложения',themeViolet:'Фиолетовая',themeCurrent:'Текущая',themeMono:'Чёрно-белая',themeRed:'Чёрно-красная',language:'Язык',languageHint:'Язык интерфейса',yourSpace:'Твоё пространство',settingsTip:'Настройки сохраняются на этом устройстве. Можно менять оформление и язык в любой момент.',
+      appTitle:'Ежедневник — твой день под контролем',brandMark:'Знак Ежедневника',chartLabel:'График выполнения целей за неделю',hello:'Привет',languageRu:'Русский',languageEn:'English',brandCaption:'твой день под контролем',home:'Главная',goalsNav:'Цели',statsNav:'Статистика',notesNav:'Заметки',settingsNav:'Настройки',
+      personalize:'ПОД СЕБЯ',settings:'Настройки',appearance:'Внешний вид',appearanceHint:'Выбери настроение приложения',themeViolet:'Фиолетовая',themeCurrent:'Текущая',themeMono:'Чёрно-белая',themeRed:'Чёрно-красная',themeOcean:'Океан',themeForest:'Лесная',themeSunset:'Закат',language:'Язык',languageHint:'Язык интерфейса',yourSpace:'Твоё пространство',settingsTip:'Настройки сохраняются на этом устройстве. Можно менять оформление и язык в любой момент.',
       today:'ТВОЙ ПЛАН НА СЕГОДНЯ',newDay:'новый день',focus:'ТВОЙ ФОКУС',myGoals:'Мои цели',statistics:'Статистика',notesTitle:'Заметки и планы',add:'＋ Добавить',write:'＋ Записать',progress:'ТВОЙ ПРОГРЕСС',done:'выполнено',streak:'дней подряд',streakHint:'Твоя серия выполнения целей',best:'ЛУЧШАЯ',reminder:'НЕБОЛЬШОЕ НАПОМИНАНИЕ',week:'7 дней',weekDone:'выполнено за неделю',goalsClosed:'целей закрыто',completedGoals:'Выполненные цели',emptyGoals:'Пока нет целей. Добавь первую — и начни свой план.',emptyNotes:'Здесь будут твои заметки и важные дела.',remaining:'цели осталось',activeNotes:'активных заметок',smallStep:'Маленький шаг сегодня',stepHint:'Выбери одну задачу и удели ей 10 минут.',rhythm:'ТВОЙ РИТМ',dayFocus:'День в фокусе',statsKicker:'НЕБОЛЬШИЕ ШАГИ — БОЛЬШОЙ РЕЗУЛЬТАТ',remember:'ЧТОБЫ НИЧЕГО НЕ ЗАБЫТЬ',
       newHabit:'НОВАЯ ПРИВЫЧКА',addGoalTitle:'Добавить цель',goalName:'Название цели',goalPlaceholder:'Например, прочитать 20 страниц',category:'Категория',catStudy:'Учёба',catSport:'Спорт',catHealth:'Здоровье',catRest:'Отдых',catOther:'Другое',addGoal:'Добавить цель',quickNote:'БЫСТРАЯ ЗАПИСЬ',newNote:'Новая заметка',notePrompt:'О чём нужно помнить?',notePlaceholder:'Напиши своё дело...',remindOptional:'Напомнить (необязательно)',saveNote:'Сохранить заметку',profile:'Профиль',uploadAvatar:'＋ Загрузить аватарку',profileInfo:'Аватар и данные демо-версии сохраняются в памяти браузера на этом устройстве.',resetDemo:'Сбросить демо-данные',
       todayShort:'сегодня',noReminder:'Без напоминания',doneAll:'Все цели на сегодня выполнены. Отличная работа!',remainingText:'Ещё {n} {word} — ты справишься',addFirst:'Добавь первую цель и начни свой день',goalWord1:'цель',goalWord2:'цели',goalWord5:'целей',
       toastUndo:'Отметка отменена',toastDone:'Отлично! Цель выполнена ✨',toastGoalDeleted:'Цель удалена',toastGoalAdded:'Новая цель добавлена',toastNoteDeleted:'Заметка удалена',toastNoteSaved:'Заметка сохранена',toastNoteReminder:'Заметка сохранена. Напоминание добавлено',toastChooseImage:'Выбери изображение',toastImageSize:'Выбери фото размером до 3 МБ',toastAvatar:'Аватарка обновлена ✨',toastReset:'Демо-данные сброшены',toastTheme:'Тема обновлена',toastLanguage:'Язык изменён',
-      confirmReset:'Удалить все демо-данные на этом устройстве?',ariaDeleteGoal:'Удалить цель',ariaUndo:'Отменить выполнение',ariaCheck:'Отметить выполненной',ariaDeleteNote:'Удалить заметку',ariaProfile:'Профиль',ariaClose:'Закрыть',ariaOtherQuote:'Другая мысль',
+      confirmReset:'Удалить все демо-данные на этом устройстве?',confirmDeleteGoal:'Точно ли вы хотите удалить эту цель?',ariaDeleteGoal:'Удалить цель',ariaUndo:'Отменить выполнение',ariaCheck:'Отметить выполненной',ariaDeleteNote:'Удалить заметку',ariaProfile:'Профиль',ariaClose:'Закрыть',ariaOtherQuote:'Другая мысль',
       dayNames:['вс','пн','вт','ср','чт','пт','сб'],hello:'Привет'
     },
     en: {
-      appTitle:'Daily Planner — your day, under control',brandMark:'Daily Planner mark',chartLabel:'Weekly goal completion chart',hello:'Hello',languageRu:'Russian',languageEn:'English',brandCaption:'your day, under control',home:'Home',goalsNav:'Goals',statsNav:'Statistics',notesNav:'Notes',settingsNav:'Settings',
-      personalize:'PERSONALIZE',settings:'Settings',appearance:'Appearance',appearanceHint:'Choose your app mood',themeViolet:'Violet',themeCurrent:'Current',themeMono:'Black & white',themeRed:'Black & red',language:'Language',languageHint:'Interface language',yourSpace:'Your space',settingsTip:'Settings are saved on this device. Change the look and language anytime.',
+      appTitle:'Daily Planner — your day, under control',brandMark:'Daily Planner mark',chartLabel:'Weekly goal completion chart',hello:'Hello',languageRu:'Русский',languageEn:'English',brandCaption:'your day, under control',home:'Home',goalsNav:'Goals',statsNav:'Statistics',notesNav:'Notes',settingsNav:'Settings',
+      personalize:'PERSONALIZE',settings:'Settings',appearance:'Appearance',appearanceHint:'Choose your app mood',themeViolet:'Violet',themeCurrent:'Current',themeMono:'Black & white',themeRed:'Black & red',themeOcean:'Ocean',themeForest:'Forest',themeSunset:'Sunset',language:'Language',languageHint:'Interface language',yourSpace:'Your space',settingsTip:'Settings are saved on this device. Change the look and language anytime.',
       today:'YOUR PLAN FOR TODAY',newDay:'new day',focus:'YOUR FOCUS',myGoals:'My goals',statistics:'Statistics',notesTitle:'Notes & plans',add:'＋ Add',write:'＋ Write',progress:'YOUR PROGRESS',done:'completed',streak:'day streak',streakHint:'Your goal completion streak',best:'BEST',reminder:'A LITTLE REMINDER',week:'7 days',weekDone:'completed this week',goalsClosed:'goals completed',completedGoals:'Completed goals',emptyGoals:'No goals yet. Add your first one to start your plan.',emptyNotes:'Your notes and important tasks will appear here.',remaining:'goals left',activeNotes:'active notes',smallStep:'One small step today',stepHint:'Choose one task and spend 10 minutes on it.',rhythm:'YOUR RHYTHM',dayFocus:'Day in focus',statsKicker:'SMALL STEPS — BIG RESULTS',remember:'SO YOU DON’T FORGET',
       newHabit:'NEW HABIT',addGoalTitle:'Add a goal',goalName:'Goal name',goalPlaceholder:'For example, read 20 pages',category:'Category',catStudy:'Study',catSport:'Sport',catHealth:'Health',catRest:'Rest',catOther:'Other',addGoal:'Add goal',quickNote:'QUICK NOTE',newNote:'New note',notePrompt:'What do you need to remember?',notePlaceholder:'Write down a task...',remindOptional:'Reminder (optional)',saveNote:'Save note',profile:'Profile',uploadAvatar:'＋ Upload avatar',profileInfo:'Your avatar and demo data are saved in this browser on this device.',resetDemo:'Reset demo data',
       todayShort:'today',noReminder:'No reminder',doneAll:'All goals for today are complete. Great work!',remainingText:'{n} {word} left — you can do it',addFirst:'Add your first goal and start your day',goalWord1:'goal',goalWord2:'goals',goalWord5:'goals',
       toastUndo:'Completion undone',toastDone:'Great! Goal completed ✨',toastGoalDeleted:'Goal deleted',toastGoalAdded:'New goal added',toastNoteDeleted:'Note deleted',toastNoteSaved:'Note saved',toastNoteReminder:'Note saved. Reminder added',toastChooseImage:'Choose an image',toastImageSize:'Choose an image up to 3 MB',toastAvatar:'Avatar updated ✨',toastReset:'Demo data reset',toastTheme:'Theme updated',toastLanguage:'Language changed',
-      confirmReset:'Delete all demo data on this device?',ariaDeleteGoal:'Delete goal',ariaUndo:'Undo completion',ariaCheck:'Mark as complete',ariaDeleteNote:'Delete note',ariaProfile:'Profile',ariaClose:'Close',ariaOtherQuote:'Another thought',
+      confirmReset:'Delete all demo data on this device?',confirmDeleteGoal:'Are you sure you want to delete this goal?',ariaDeleteGoal:'Delete goal',ariaUndo:'Undo completion',ariaCheck:'Mark as complete',ariaDeleteNote:'Delete note',ariaProfile:'Profile',ariaClose:'Close',ariaOtherQuote:'Another thought',
       dayNames:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],hello:'Hello'
     }
   };
@@ -34,16 +34,14 @@
     ru:['Не обязательно делать всё идеально. Главное — продолжать.','Большие перемены начинаются с маленьких действий.','Сегодняшний шаг — уже движение вперёд.','Не сравнивай свой путь с чужим. Сосредоточься на своём.','Если день пошёл не по плану, можно начать заново прямо сейчас.'],
     en:['You do not have to do everything perfectly. Just keep going.','Big changes begin with small actions.','Today’s step is already progress.','Do not compare your path with someone else’s. Focus on yours.','If the day does not go as planned, you can start again now.']
   };
-  const initial = [
-    {id:1,title:'Заняться спортом',titleEn:'Do some exercise',category:'sport'},
-    {id:2,title:'Позаниматься учёбой',titleEn:'Study',category:'study'},
-    {id:3,title:'Выпить достаточно воды',titleEn:'Drink enough water',category:'health'},
-    {id:4,title:'Лечь спать вовремя',titleEn:'Go to bed on time',category:'rest'}
-  ];
+  const initial = [];
   const load = () => { try { return JSON.parse(localStorage.getItem('dailybook_v1')) || null; } catch { return null; } };
-  let state = load() || {goals:initial.map(x=>({...x})),checks:{},notes:[],history:{},bestStreak:0,profileAvatar:null,theme:'violet',language:'ru'};
+  let state = load() || {goals:[],checks:{},notes:[],history:{},bestStreak:0,profileAvatar:null,theme:'violet',language:'ru'};
   state.profileAvatar ??= null; state.theme ||= 'violet'; state.language ||= 'ru';
-  state.goals.forEach(g=>{const seed=initial.find(x=>x.id===g.id);if(seed&&g.title===seed.title)g.titleEn ||= seed.titleEn;});
+  const legacySeeds = ['Заняться спортом','Позаниматься учёбой','Выпить достаточно воды','Лечь спать вовремя'];
+  const beforeMigration = state.goals.length;
+  state.goals = state.goals.filter(g => !legacySeeds.includes(g.title));
+  if (state.goals.length !== beforeMigration) localStorage.setItem('dailybook_v1', JSON.stringify(state));
   let quoteIndex = Math.floor(Math.random()*quotes.ru.length);
   const save = () => localStorage.setItem('dailybook_v1',JSON.stringify(state));
   const checkedToday = id => Boolean(state.checks[today()]?.includes(id));
@@ -74,7 +72,7 @@
       item.innerHTML=`<div class="goal-icon" style="background:${c.bg}">${c.icon}</div><div class="goal-info"><strong></strong><small>${tr(c.key)} · ${tr('todayShort')}</small></div><button class="delete-goal" aria-label="${tr('ariaDeleteGoal')}">×</button><button class="goal-check" aria-label="${done?tr('ariaUndo'):tr('ariaCheck')}">${done?'✓':''}</button>`;
       item.querySelector('.goal-info strong').textContent=state.language==='en'&&g.titleEn?g.titleEn:g.title;
       item.querySelector('.goal-check').addEventListener('click',()=>{state.checks[today()] ||= [];const arr=state.checks[today()];if(arr.includes(g.id)){state.checks[today()]=arr.filter(x=>x!==g.id);toast(tr('toastUndo'));}else{arr.push(g.id);toast(tr('toastDone'));}updateBest();save();render();});
-      item.querySelector('.delete-goal').addEventListener('click',()=>{state.goals=state.goals.filter(x=>x.id!==g.id);save();render();toast(tr('toastGoalDeleted'));});root.appendChild(item);
+      item.querySelector('.delete-goal').addEventListener('click',()=>{if(!window.confirm(tr('confirmDeleteGoal')))return;state.goals=state.goals.filter(x=>x.id!==g.id);save();render();toast(tr('toastGoalDeleted'));});root.appendChild(item);
     });
   }
   function renderNotes(){
@@ -100,10 +98,50 @@
   $('newQuoteButton').addEventListener('click',()=>{quoteIndex=(quoteIndex+1)%quotes.ru.length;$('motivationText').textContent=quotes[state.language][quoteIndex];});
   $('profileButton').addEventListener('click',()=>openDialog('profileDialog'));
   $('avatarUpload').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast(tr('toastChooseImage'));return;}if(file.size>3*1024*1024){toast(tr('toastImageSize'));return;}const reader=new FileReader();reader.onload=()=>{state.profileAvatar=reader.result;save();renderAvatar();toast(tr('toastAvatar'));};reader.readAsDataURL(file);});
-  $('resetDemoButton').addEventListener('click',()=>{if(confirm(tr('confirmReset'))){localStorage.removeItem('dailybook_v1');state={goals:initial.map(x=>({...x})),checks:{},notes:[],history:{},bestStreak:0,profileAvatar:null,theme:'violet',language:state.language};save();applyPreferences();toast(tr('toastReset'));}});
+  $('resetDemoButton').addEventListener('click',()=>{if(confirm(tr('confirmReset'))){localStorage.removeItem('dailybook_v1');state={goals:[],checks:{},notes:[],history:{},bestStreak:0,profileAvatar:null,theme:'violet',language:state.language};save();applyPreferences();toast(tr('toastReset'));}});
   document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.page-view').forEach(page=>page.classList.toggle('active',page.id===`page-${btn.dataset.page}`));window.scrollTo({top:0,behavior:'smooth'});}));
   document.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.addEventListener('click',()=>{state.theme=btn.dataset.themeChoice;save();applyPreferences();toast(tr('toastTheme'));}));
   document.querySelectorAll('[data-language]').forEach(btn=>btn.addEventListener('click',()=>{state.language=btn.dataset.language;save();applyPreferences();toast(tr('toastLanguage'));}));
+  let scheduleItems = [];
+  const weekdayNames = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  async function scheduleRequest(url, options={}){
+    const initData = tg?.initData || '';
+    const response = await fetch(url, {...options, headers:{'Content-Type':'application/json','X-Telegram-Init-Data':initData,...(options.headers||{})}});
+    const payload = await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(payload.detail || 'Не удалось выполнить запрос');
+    return payload;
+  }
+  function renderSchedule(){
+    const root=$('scheduleList'); if(!root)return; root.innerHTML='';
+    if(!scheduleItems.length){root.innerHTML='<div class="empty-state">Пока нет задач. Нажми «Добавить» и создай свой первый пункт распорядка.</div>';return;}
+    scheduleItems.forEach(task=>{
+      const item=document.createElement('article');item.className='schedule-item';
+      const days=(task.days||[]).map(i=>weekdayNames[i]).join(' · ');
+      item.innerHTML='<div class="schedule-time"></div><div class="schedule-info"><strong></strong><small></small></div><button class="schedule-delete" aria-label="Удалить задачу">×</button>';
+      item.querySelector('.schedule-time').textContent=task.task_time;
+      item.querySelector('.schedule-info strong').textContent=task.title;
+      item.querySelector('.schedule-info small').textContent=days+(task.lead_minutes?` · за ${task.lead_minutes} мин`: ' · без предварительного напоминания');
+      item.querySelector('.schedule-delete').addEventListener('click',async()=>{try{await scheduleRequest(`/api/schedule/${task.id}`,{method:'DELETE'});scheduleItems=scheduleItems.filter(x=>x.id!==task.id);renderSchedule();toast('Задача удалена');}catch(e){toast(e.message);}});
+      root.appendChild(item);
+    });
+  }
+  async function loadSchedule(){
+    const status=$('scheduleStatus');
+    if(!tg?.initData){if(status)status.textContent='Открой Mini App через Telegram, чтобы задачи сохранялись и бот мог отправлять тебе сообщения.';if($('scheduleList'))$('scheduleList').innerHTML='<div class="empty-state">Распорядок доступен после открытия приложения через Telegram.</div>';return;}
+    try{scheduleItems=await scheduleRequest('/api/schedule');renderSchedule();if(status)status.textContent='Часовой пояс определяется автоматически. Уведомления приходят в чат с ботом.';}
+    catch(e){if(status)status.textContent=e.message;if($('scheduleList'))$('scheduleList').innerHTML='<div class="empty-state">Не удалось загрузить распорядок. Проверь, что бот настроен и ты открыл приложение из Telegram.</div>';}
+  }
+  $('addScheduleButton')?.addEventListener('click',()=>openDialog('scheduleDialog'));
+  $('scheduleForm')?.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const title=$('scheduleTitle').value.trim();
+    const days=[...document.querySelectorAll('.weekday-picker input:checked')].map(x=>Number(x.value));
+    if(!days.length){toast('Выбери хотя бы один день недели');return;}
+    try{
+      await scheduleRequest('/api/schedule',{method:'POST',body:JSON.stringify({title,task_time:$('scheduleTime').value,days,lead_minutes:Number($('scheduleLead').value),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})});
+      $('scheduleDialog').close();$('scheduleTitle').value='';await loadSchedule();toast('Задача добавлена в распорядок');
+    }catch(err){toast(err.message);}
+  });
   function initTelegram(){if(!tg)return;tg.ready();tg.expand();try{tg.setHeaderColor('#101019');tg.setBackgroundColor('#101019');}catch(e){}const user=tg.initDataUnsafe?.user;if(user?.first_name)$('userName').textContent=user.first_name;const theme=tg.themeParams||{};if(theme.bg_color)document.documentElement.style.setProperty('--bg',theme.bg_color);}
-  const now=new Date();$('dateLabel').textContent=new Intl.DateTimeFormat(state.language==='en'?'en-GB':'ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(now);initTelegram();updateBest();save();applyPreferences();
+  const now=new Date();$('dateLabel').textContent=new Intl.DateTimeFormat(state.language==='en'?'en-GB':'ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(now);initTelegram();updateBest();save();applyPreferences();loadSchedule();
 })();

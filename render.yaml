@@ -3,6 +3,5 @@ services:
     name: ezhednevnik-miniapp
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
-    healthCheckPath: /health
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     plan: free

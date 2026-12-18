@@ -166,7 +166,7 @@ app = FastAPI(title="Ежедневник Mini App", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
-@app.api_route("/", methods=["GET", "HEAD"])
+@app.get("/")
 async def index():
     return FileResponse(ROOT / "index.html")
 

@@ -63,3 +63,38 @@ body{background:radial-gradient(ellipse at 12% 4%,color-mix(in srgb,var(--accent
 @keyframes xmbWaveTwo{0%{transform:translate3d(7%,-3%,0) rotate(9deg) scale(1.05)}100%{transform:translate3d(-6%,5%,0) rotate(15deg) scale(1.13)}}
 @keyframes xmbWaveThree{0%{transform:translate3d(-4%,4%,0) rotate(-5deg) scale(1.1)}100%{transform:translate3d(6%,-4%,0) rotate(4deg) scale(1.18)}}
 @media(prefers-reduced-motion:reduce){.ambient-wave{animation:none}}
+
+/* Распорядок дня */
+.schedule-intro{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:14px 0}.schedule-intro>span{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--soft);color:var(--accent);font-size:23px}.schedule-intro strong,.schedule-intro small{display:block}.schedule-intro strong{font-size:12px}.schedule-intro small{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}.schedule-list{display:flex;flex-direction:column;gap:9px}.schedule-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.schedule-time{font-size:15px;font-weight:800;color:var(--accent);min-width:48px}.schedule-info{flex:1;min-width:0}.schedule-info strong,.schedule-info small{display:block;overflow-wrap:anywhere}.schedule-info strong{font-size:12px}.schedule-info small{font-size:9px;color:var(--muted);margin-top:4px}.schedule-delete{border:0;background:transparent;color:var(--muted);font-size:21px;padding:5px 8px}.schedule-footnote{font-size:10px;color:var(--muted);line-height:1.6;margin:13px 3px}.weekday-picker{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:3px 0 12px}.weekday-picker label{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border:1px solid var(--line);border-radius:9px;font-size:9px;color:var(--muted)}.weekday-picker input{accent-color:var(--accent);margin:0}.nav-item[data-page="schedule"] .nav-icon{font-size:18px}
+
+/* Обновлённая шапка: бренд расположен непосредственно над приветствием. */
+.topbar{height:56px;justify-content:flex-end;border-bottom:1px solid var(--line)}
+.profile-shortcut{margin-left:auto}
+.home-brand{margin:18px 0 0;gap:12px}
+.home-brand .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:14px}
+.home-brand .brand-name{font-size:17px}
+.home-brand .brand-caption{font-size:10px}
+.greeting-row{margin-top:24px}
+
+/* Островок дня — декоративная сцена с полезными показателями. */
+.day-island{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:23px;padding:13px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent2) 22%,var(--panel)),var(--panel) 70%);box-shadow:0 18px 44px #0003,inset 0 1px 0 #ffffff12;margin-bottom:22px}
+.island-sky{height:128px;position:relative;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 65%),linear-gradient(180deg,color-mix(in srgb,var(--accent2) 22%,#171624),#1a1b2b 82%)}
+.island-sky:before,.island-sky:after{content:"";position:absolute;border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:50%;width:210px;height:70px;left:50%;transform:translateX(-50%);bottom:4px}
+.island-sky:after{width:270px;height:95px;bottom:-12px;opacity:.5}
+.island-orbit{position:absolute;width:72px;height:72px;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);border-radius:50%;right:22%;top:10px}
+.island-moon{position:absolute;right:calc(22% + 21px);top:22px;color:var(--accent);font-size:26px;filter:drop-shadow(0 0 12px var(--accent))}
+.island-star{position:absolute;color:#fff;opacity:.8}.star-a{left:23%;top:22px;font-size:13px}.star-b{left:38%;top:48px;font-size:26px;color:var(--accent)}
+.island-land{position:absolute;width:210px;height:54px;left:50%;bottom:3px;transform:translateX(-50%) rotate(-5deg);border-radius:50%;background:radial-gradient(ellipse at 45% 24%,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent2) 46%,#171b2b 75%);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 22%,transparent),0 0 0 7px #ffffff08}
+.island-land i{position:absolute;display:block;width:8px;height:17px;left:38%;top:-10px;border-radius:100% 0 100% 0;background:color-mix(in srgb,var(--accent) 55%,#d8ffdf);transform:rotate(-30deg)}.island-land i:nth-child(2){left:44%;top:-13px;transform:rotate(25deg)}.island-land i:nth-child(3){left:50%;top:-8px;width:6px;height:13px}
+.island-palm{position:absolute;left:calc(50% + 26px);bottom:30px;color:color-mix(in srgb,var(--accent) 75%,#c9ffda);font-size:28px;transform:rotate(10deg);text-shadow:0 4px 10px #0007}
+.island-data{display:flex;align-items:center;justify-content:center;gap:26px;padding:13px 8px 11px}
+.island-stat{display:grid;grid-template-columns:26px auto;column-gap:8px;align-items:center;min-width:0}.island-stat-icon{grid-row:span 2;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}.island-stat strong{font-size:19px;line-height:1}.island-stat small{font-size:9px;color:var(--muted);margin-top:3px}.island-divider{height:28px;width:1px;background:var(--line)}
+.island-message{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff0b}.island-spark{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--accent) 17%,transparent);color:var(--accent);font-size:17px}.island-message strong,.island-message small{display:block}.island-message strong{font-size:11px}.island-message small{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+/* Дополнительные палитры. */
+:root[data-theme="ocean"]{--bg:#08151d;--panel:#10232d;--line:#73d8ed20;--text:#eafaff;--muted:#91b8c2;--accent:#65d5e8;--accent2:#267f9e;--soft:#173744}
+:root[data-theme="forest"]{--bg:#0d1712;--panel:#17271d;--line:#9bd59a20;--text:#eff9ef;--muted:#9bb39e;--accent:#9ad68d;--accent2:#4c9560;--soft:#213a2a}
+:root[data-theme="sunset"]{--bg:#1b1118;--panel:#2b1b27;--line:#ffb27b22;--text:#fff3ec;--muted:#c4a4a0;--accent:#ffb078;--accent2:#d45e83;--soft:#422638}
+.ocean-swatch{background:radial-gradient(circle at 75% 20%,#65d5e8,#16475c 58%,#08151d)}.forest-swatch{background:radial-gradient(circle at 75% 20%,#9ad68d,#31583b 58%,#0d1712)}.sunset-swatch{background:radial-gradient(circle at 75% 20%,#ffb078,#9b3e65 58%,#1b1118)}
+.theme-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:390px){.island-data{gap:16px}.island-land{width:180px}.home-brand{margin-top:14px}}
