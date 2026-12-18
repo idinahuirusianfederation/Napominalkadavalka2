@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv("DB_PATH", str(ROOT / "dailybook.db")))
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+APP_URL = os.getenv("MINI_APP_URL", "https://napominalkadalavalka2.onrender.com").strip().rstrip("/")
 
 
 def db():
@@ -142,7 +143,13 @@ async def bot_poll_loop():
                         if chat.get("type") == "private" and (message.get("text") or "").split(" ")[0] == "/start":
                             await telegram_call(client, "sendMessage", {
                                 "chat_id": chat["id"],
-                                "text": "Привет! Я Ежедневник. Открой Mini App, создай распорядок — и я буду присылать напоминания сюда."
+                                "text": "Привет! Это твой Ежедневник. Нажми кнопку ниже, чтобы открыть приложение и настроить свой день.",
+                                "reply_markup": {
+                                    "inline_keyboard": [[{
+                                        "text": "Открыть Ежедневник",
+                                        "web_app": {"url": APP_URL}
+                                    }]]
+                                }
                             })
             except Exception as exc:
                 print(f"Bot polling error: {exc}", flush=True)
@@ -154,6 +161,19 @@ async def lifespan(app: FastAPI):
     init_db()
     tasks = []
     if BOT_TOKEN:
+        # Добавляем постоянную кнопку Mini App в меню чата бота.
+        try:
+            async with httpx.AsyncClient() as client:
+                await telegram_call(client, "setChatMenuButton", {
+                    "menu_button": {
+                        "type": "web_app",
+                        "text": "Открыть Ежедневник",
+                        "web_app": {"url": APP_URL}
+                    }
+                })
+            print("Telegram Mini App menu button configured", flush=True)
+        except Exception as exc:
+            print(f"Could not configure Telegram menu button: {exc}", flush=True)
         tasks = [asyncio.create_task(reminder_loop()), asyncio.create_task(bot_poll_loop())]
     yield
     for task in tasks:
