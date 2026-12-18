@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101019">
+  <title data-i18n-title="appTitle">Ежедневник — твой день под контролем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="ambient-background" aria-hidden="true"><span class="ambient-wave ambient-wave-one"></span><span class="ambient-wave ambient-wave-two"></span><span class="ambient-wave ambient-wave-three"></span></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="profile-shortcut">
+        <button class="avatar" id="profileButton" aria-label="Профиль" data-i18n-aria="ariaProfile"><span id="avatarInitial">U</span></button>
+        <span class="avatar-streak">🔥 <b id="avatarStreak">0</b></span>
+      </div>
+      <div class="brand">
+        <div class="brand-mark" aria-label="Знак Ежедневника" data-i18n-aria="brandMark">
+          <svg viewBox="0 0 40 40" role="img" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 7.5 23.2 16.1 32.4 16.5 25.2 22.2 27.8 31 20 25.8 12.2 31 14.8 22.2 7.6 16.5 16.8 16.1Z"/><circle cx="20" cy="20" r="2"/></svg>
+        </div>
+        <div><div class="brand-name">ежедневник<span>.</span></div><div class="brand-caption" data-i18n="brandCaption">твой день под контролем</div></div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-view active" id="page-home">
+      <section class="greeting-row">
+        <div>
+          <div class="eyebrow" id="todayLabel">ТВОЙ ПЛАН НА СЕГОДНЯ</div>
+          <h1><span data-i18n="hello">Привет</span>, <span id="userName">друг</span> <span class="wave">✦</span></h1>
+          <p class="muted" id="dateLabel"></p>
+        </div>
+        <div class="day-chip"><span class="live-dot"></span> <span data-i18n="newDay">новый день</span></div>
+      </section>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-kicker" data-i18n="progress">ТВОЙ ПРОГРЕСС</div>
+          <div class="hero-number"><span id="progressPercent">0</span><small>%</small></div>
+          <p id="progressText">Начни с малого — отметь первую цель</p>
+        </div>
+        <div class="progress-ring" id="progressRing" style="--progress:0">
+          <div class="ring-inner"><span id="completedCount">0/0</span><small data-i18n="done">выполнено</small></div>
+        </div>
+        <div class="hero-glow"></div>
+      </section>
+
+      <section class="streak-card">
+        <div class="streak-icon">🔥</div>
+        <div class="streak-copy"><strong><span id="streakCount">0</span> <span data-i18n="streak">дней подряд</span></strong><span data-i18n="streakHint">Твоя серия выполнения целей</span></div>
+        <div class="streak-best"><span data-i18n="best">ЛУЧШАЯ</span><br><b id="bestStreak">0</b></div>
+      </section>
+
+      <section class="motivation-card">
+        <div class="motivation-symbol">✧</div>
+        <div><div class="eyebrow" data-i18n="reminder">НЕБОЛЬШОЕ НАПОМИНАНИЕ</div><p id="motivationText">Не обязательно делать всё идеально. Главное — продолжать.</p></div>
+        <button class="icon-button" id="newQuoteButton" aria-label="Другая мысль" data-i18n-aria="ariaOtherQuote">↻</button>
+      </section>
+      </div>
+      <section class="dashboard-extras" id="homeExtras">
+        <div class="section-head"><div><div class="eyebrow" data-i18n="rhythm">ТВОЙ РИТМ</div><h2 data-i18n="dayFocus">День в фокусе</h2></div><span class="period-label">LIVE</span></div>
+        <div class="mini-grid">
+          <article class="mini-card"><span class="mini-icon">✧</span><strong id="homeRemaining">4</strong><small data-i18n="remaining">цели осталось</small></article>
+          <article class="mini-card"><span class="mini-icon">◷</span><strong id="homeNotes">0</strong><small data-i18n="activeNotes">активных заметок</small></article>
+          <article class="mini-card wide"><span class="mini-icon">↗</span><div><strong data-i18n="smallStep">Маленький шаг сегодня</strong><small data-i18n="stepHint">Выбери одну задачу и удели ей 10 минут.</small></div></article>
+        </div>
+      </section>
+      <div class="page-view" id="page-goals">
+      <section class="section-head page-title"><div><div class="eyebrow" data-i18n="focus">ТВОЙ ФОКУС</div><h2 data-i18n="myGoals">Мои цели</h2></div><button class="text-button" id="addGoalButton" data-i18n="add">＋ Добавить</button></section>
+      <section class="goals-list" id="goalsList"></section>
+      </div>
+
+      <div class="page-view" id="page-stats">
+      <section class="section-head stats-heading">
+        <div><div class="eyebrow" data-i18n="statsKicker">НЕБОЛЬШИЕ ШАГИ — БОЛЬШОЙ РЕЗУЛЬТАТ</div><h2 data-i18n="statistics">Статистика</h2></div>
+        <span class="period-label" data-i18n="week">7 дней</span>
+      </section>
+      <section class="stats-card">
+        <div class="stats-summary">
+          <div><strong id="weekPercent">0%</strong><span data-i18n="weekDone">выполнено за неделю</span></div>
+          <div class="stats-total"><strong id="weekDone">0</strong><span data-i18n="goalsClosed">целей закрыто</span></div>
+        </div>
+        <div class="chart" id="weekChart" aria-label="График выполнения целей за неделю" data-i18n-aria="chartLabel"></div>
+        <div class="chart-legend"><span><i></i> <span data-i18n="completedGoals">Выполненные цели</span></span><span id="weekRange"></span></div>
+      </section>
+
+      </div>
+      <div class="page-view" id="page-notes">
+      <section class="section-head notes-heading">
+        <div><div class="eyebrow" data-i18n="remember">ЧТОБЫ НИЧЕГО НЕ ЗАБЫТЬ</div><h2 data-i18n="notesTitle">Заметки и планы</h2></div>
+        <button class="text-button" id="addNoteButton" data-i18n="write">＋ Записать</button>
+      </section>
+      <section class="notes-list" id="notesList"></section>
+      </div>
+      <div class="page-view" id="page-settings">
+        <section class="section-head page-title"><div><div class="eyebrow" data-i18n="personalize">ПОД СЕБЯ</div><h2 data-i18n="settings">Настройки</h2></div></section>
+        <section class="settings-card">
+          <div class="settings-title"><span class="settings-symbol">◐</span><div><strong data-i18n="appearance">Внешний вид</strong><small data-i18n="appearanceHint">Выбери настроение приложения</small></div></div>
+          <div class="theme-options">
+            <button class="theme-option" data-theme-choice="violet"><span class="theme-swatch violet-swatch"></span><b data-i18n="themeViolet">Фиолетовая</b><small data-i18n="themeCurrent">Текущая</small></button>
+            <button class="theme-option" data-theme-choice="mono"><span class="theme-swatch mono-swatch"></span><b data-i18n="themeMono">Чёрно-белая</b></button>
+            <button class="theme-option" data-theme-choice="red"><span class="theme-swatch red-swatch"></span><b data-i18n="themeRed">Чёрно-красная</b><small>SOTA style</small></button>
+          </div>
+        </section>
+        <section class="settings-card language-card">
+          <div class="settings-title"><span class="settings-symbol">文</span><div><strong data-i18n="language">Язык</strong><small data-i18n="languageHint">Язык интерфейса</small></div></div>
+          <div class="language-options"><button data-language="ru">🇷🇺 <span data-i18n="languageRu">Русский</span></button><button data-language="en">🇬🇧 <span data-i18n="languageEn">English</span></button></div>
+        </section>
+        <section class="settings-note"><span>✦</span><div><strong data-i18n="yourSpace">Твоё пространство</strong><p data-i18n="settingsTip">Настройки сохраняются на этом устройстве. Можно менять оформление и язык в любой момент.</p></div></section>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><small>Главная</small></button>
+      <button class="nav-item" data-page="goals"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M9 11 12 14 21 5"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/></svg></span><small>Цели</small></button>
+      <button class="nav-item" data-page="stats"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="M8 16v-4m5 4V7m5 9v-7"/></svg></span><small>Статистика</small></button>
+      <button class="nav-item" data-page="notes"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span><small>Заметки</small></button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg></span><small>Настройки</small></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="goalDialog" class="modal">
+    <form method="dialog" id="goalForm">
+      <div class="modal-top"><div><div class="eyebrow" data-i18n="newHabit">НОВАЯ ПРИВЫЧКА</div><h3 data-i18n="addGoalTitle">Добавить цель</h3></div><button class="close-button" value="cancel" aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
+      <label for="goalTitle" data-i18n="goalName">Название цели</label>
+      <input id="goalTitle" maxlength="48" placeholder="Например, прочитать 20 страниц" data-i18n-placeholder="goalPlaceholder" required>
+      <label for="goalCategory" data-i18n="category">Категория</label>
+      <select id="goalCategory"><option value="study" data-i18n="catStudy">Учёба</option><option value="sport" data-i18n="catSport">Спорт</option><option value="health" data-i18n="catHealth">Здоровье</option><option value="rest" data-i18n="catRest">Отдых</option><option value="other" data-i18n="catOther">Другое</option></select>
+      <button class="primary-button" type="submit" data-i18n="addGoal">Добавить цель</button>
+    </form>
+  </dialog>
+
+  <dialog id="noteDialog" class="modal">
+    <form method="dialog" id="noteForm">
+      <div class="modal-top"><div><div class="eyebrow" data-i18n="quickNote">БЫСТРАЯ ЗАПИСЬ</div><h3 data-i18n="newNote">Новая заметка</h3></div><button class="close-button" value="cancel" aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
+      <label for="noteTitle" data-i18n="notePrompt">О чём нужно помнить?</label>
+      <input id="noteTitle" maxlength="80" placeholder="Напиши своё дело..." data-i18n-placeholder="notePlaceholder" required>
+      <label for="noteWhen" data-i18n="remindOptional">Напомнить (необязательно)</label>
+      <input id="noteWhen" type="datetime-local">
+      <button class="primary-button" type="submit" data-i18n="saveNote">Сохранить заметку</button>
+    </form>
+  </dialog>
+
+  <dialog id="profileDialog" class="modal">
+    <form method="dialog">
+      <div class="modal-top"><div><div class="eyebrow" data-i18n="yourSpace">ТВОЁ ПРОСТРАНСТВО</div><h3 data-i18n="profile">Профиль</h3></div><button class="close-button" value="cancel" aria-label="Закрыть" data-i18n-aria="ariaClose">×</button></div>
+      <div class="profile-editor">
+        <div class="profile-preview" id="profilePreview">U</div>
+        <label class="upload-button" for="avatarUpload" data-i18n="uploadAvatar">＋ Загрузить аватарку</label>
+        <input id="avatarUpload" type="file" accept="image/*" hidden>
+        <div class="profile-streak">🔥 <b id="profileStreak">0</b> <span data-i18n="streak">дней подряд</span></div>
+      </div>
+      <p class="muted profile-info" data-i18n="profileInfo">Аватар и данные демо-версии сохраняются в памяти браузера на этом устройстве.</p>
+      <button class="secondary-button" id="resetDemoButton" value="cancel" data-i18n="resetDemo">Сбросить демо-данные</button>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
