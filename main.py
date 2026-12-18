@@ -173,7 +173,15 @@ async def index():
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "telegram_configured": bool(BOT_TOKEN)}
+    # Диагностика без раскрытия самого токена.
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    telegram_env_keys = sorted(key for key in os.environ if "TELEGRAM" in key.upper())
+    return {
+        "status": "ok",
+        "telegram_configured": bool(token),
+        "telegram_token_length": len(token),
+        "telegram_env_keys": telegram_env_keys,
+    }
 
 
 @app.get("/api/schedule")
