@@ -104,39 +104,15 @@
     const streak=getStreak();$('streakCount').textContent=streak;$('bestStreak').textContent=state.bestStreak||0;$('avatarStreak').textContent=streak;$('profileStreak').textContent=streak;
     renderAvatar();renderGoals();renderNotes();renderStats();$('homeRemaining').textContent=Math.max(0,total-done);$('homeNotes').textContent=state.notes.length;
   }
-  // One animation path for every native dialog, including the schedule editor.
-  const openDialog=id=>{
-    const dialog=$(id);if(!dialog||dialog.open)return;
-    dialog.classList.remove('closing','opening');
-    dialog.showModal();
-    // WAAPI is triggered explicitly after showModal(), so dynamically opened
-    // dialogs behave consistently in Chromium and Telegram's WebView.
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof dialog.animate==='function'){
-      dialog.animate([
-        {opacity:0,transform:'translateY(14px) scale(.97)',filter:'blur(3px)'},
-        {opacity:1,transform:'translateY(0) scale(1)',filter:'blur(0)'}
-      ],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});
-    }
-  };
+  // Native dialog controls: no custom entrance/exit animation.
+  const openDialog=id=>{const dialog=$(id);if(dialog&&!dialog.open)dialog.showModal();};
   let confirmAction=null;
   function showConfirm(message,onAccept){$('confirmMessage').textContent=message;confirmAction=onAccept;openDialog('confirmDialog');}
-  $('confirmAccept').addEventListener('click',()=>{const action=confirmAction;confirmAction=null;closeDialogSoft($('confirmDialog'));if(action)action();});
-  $('confirmCancel').addEventListener('click',()=>{confirmAction=null;closeDialogSoft($('confirmDialog'));});
-  document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>{const dialog=button.closest('dialog');if(dialog=== $('confirmDialog'))confirmAction=null;closeDialogSoft(dialog);}));
-  document.querySelectorAll('dialog.modal').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){if(dialog===$('confirmDialog'))confirmAction=null;closeDialogSoft(dialog);}}));
-  document.querySelectorAll('dialog.modal').forEach(dialog=>dialog.addEventListener('cancel',event=>{event.preventDefault();if(dialog===$('confirmDialog'))confirmAction=null;closeDialogSoft(dialog);}));
-  function closeDialogSoft(dialog){
-    if(!dialog?.open)return;
-    dialog.classList.remove('closing');
-    const finish=()=>{dialog.classList.remove('closing');if(dialog.open)dialog.close();};
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof dialog.animate==='function'){
-      const animation=dialog.animate([
-        {opacity:1,transform:'translateY(0) scale(1)',filter:'blur(0)'},
-        {opacity:0,transform:'translateY(8px) scale(.985)',filter:'blur(2px)'}
-      ],{duration:220,easing:'ease-in',fill:'forwards'});
-      animation.finished.then(finish).catch(finish);
-    }else finish();
-  }
+  $('confirmAccept').addEventListener('click',()=>{const action=confirmAction;confirmAction=null;$('confirmDialog').close();if(action)action();});
+  $('confirmCancel').addEventListener('click',()=>{confirmAction=null;$('confirmDialog').close();});
+  document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>{const dialog=button.closest('dialog');if(dialog=== $('confirmDialog'))confirmAction=null;if(dialog?.open)dialog.close();}));
+  document.querySelectorAll('dialog.modal').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){if(dialog===$('confirmDialog'))confirmAction=null;dialog.close();}}));
+  document.querySelectorAll('dialog.modal').forEach(dialog=>dialog.addEventListener('cancel',()=>{if(dialog===$('confirmDialog'))confirmAction=null;}));
 
   $('addGoalButton').addEventListener('click',()=>openDialog('goalDialog'));
   $('goalForm').addEventListener('submit',e=>{e.preventDefault();const title=$('goalTitle').value.trim();if(!title)return;state.goals.push({id:Date.now(),title,category:$('goalCategory').value});save();render();checkAchievements();closeDialogSoft($('goalDialog'));$('goalTitle').value='';toast(tr('toastGoalAdded'));});

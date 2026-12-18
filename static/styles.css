@@ -180,22 +180,3 @@ body{background:radial-gradient(ellipse at 80% 0%,var(--ambient),transparent 38%
 .goal-completed-pop{animation:goalPop .42s ease-out}
 @keyframes goalPop{0%{transform:scale(.985);filter:brightness(1)}45%{transform:scale(1.012);filter:brightness(1.18)}100%{transform:scale(1);filter:brightness(1)}}
 @media(min-width:560px){.achievements-grid{grid-template-columns:1fr 1fr}}
-
-
-/* Soft, consistent motion and predictable dismissal for every dialog */
-.modal[open]{display:block;animation:modal-enter .32s cubic-bezier(.2,.8,.2,1) both;will-change:opacity,transform,filter;}
-.modal[open]::backdrop{animation:backdrop-enter .22s ease-out both;}
-.modal.closing{animation:modal-exit .22s ease-in both;pointer-events:none;}
-.modal.closing::backdrop{animation:backdrop-exit .18s ease-in both;}
-.modal{transform-origin:50% 58%;}
-.close-button{display:grid;place-items:center;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease;}
-.close-button:hover{background:var(--soft);color:var(--text);transform:rotate(90deg);}
-.close-button:active{transform:scale(.92);}
-.confirm-message{font-size:12px;line-height:1.55;margin:0 0 8px;}
-.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.confirm-actions .primary-button,.confirm-actions .secondary-button{margin-top:14px;}
-@keyframes modal-enter{from{opacity:0;transform:translateY(12px) scale(.975);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@keyframes modal-exit{from{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}to{opacity:0;transform:translateY(8px) scale(.985);filter:blur(2px)}}
-@keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
-@keyframes backdrop-exit{from{opacity:1}to{opacity:0}}
-@media(prefers-reduced-motion:reduce){.modal[open],.modal[open]::backdrop,.modal.closing,.modal.closing::backdrop{animation-duration:.01ms!important}.close-button{transition:none}}
